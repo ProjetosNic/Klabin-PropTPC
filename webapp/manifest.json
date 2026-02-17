@@ -1,0 +1,124 @@
+{
+  "_version": "1.60.0",
+  "sap.app": {
+    "id": "zppindflorestal.consumotpc",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.20.2",
+      "toolsId": "d58bd77b-ed27-46be-97c5-474f7c646edc"
+    },
+    "dataSources": {
+      "ZSB_CONS_PROP_TPC_QUERY_VAN": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZSB_CONS_PROP_TPC_QUERY_VAN',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": {
+          "localUri": "localService/mainService/ZSB_CONS_PROP_TPC_QUERY_VAN.xml"
+        }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZSB_CONS_PROP_TPC_QUERY/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "ZSB_CONS_PROP_TPC_QUERY_VAN"
+          ],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.120.37",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.viz": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zppindflorestal.consumotpc.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "zppindflorestal.consumotpc.view",
+        "async": true,
+        "viewPath": "zppindflorestal.consumotpc.view"
+      },
+      "routes": [
+        {
+          "name": "Routecons_tpc",
+          "pattern": ":?query:",
+          "target": [
+            "Targetcons_tpc"
+          ]
+        }
+      ],
+      "targets": {
+        "Targetcons_tpc": {
+          "id": "cons_tpc",
+          "name": "cons_tpc"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "zppindflorestal.consumotpc.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

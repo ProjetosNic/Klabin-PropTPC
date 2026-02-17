@@ -1,0 +1,316 @@
+<mvc:View
+    controllerName="zppindflorestal.consumotpc.controller.cons_tpc"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:viz="sap.viz.ui5.controls"
+>
+    <Page
+        id="idConsumoPage"
+        title="{i18n>title}"
+    >
+        <content>
+            <HBox
+                id="idMainRow"
+                class="sapUiSmallMargin"
+            >
+                <VBox
+                    id="idMainVBox"
+                    class="sapUiSmallMargin"
+                    width="100%"
+                                vizProperties='{
+                                    "legend": {
+                                        "visible": true,
+                                        "position": "bottom"
+                                    },
+                                    "title": {
+                                        "visible": false
+                                    }
+                                }'
+                >
+                    <HBox
+                        id="idFilterHBox"
+                        alignItems="Center"
+                        class="sapUiSmallMarginBottom"
+                    >
+                        <VBox class="sapUiSmallMarginEnd">
+                            <Label text="Data" />
+                            <DatePicker id="idDatePicker" valueFormat="yyyy-MM-dd" displayFormat="dd/MM/yyyy" class="sapUiTinyMarginEnd" />
+                        </VBox>
+                        <VBox class="sapUiSmallMarginEnd">
+                            <Label text="Pátios" />
+                            <Input id="idPatiosInput" placeholder="Selecionar Pátios" showValueHelp="true" valueHelpOnly="true" valueHelpRequest=".onValueHelpPatios" />
+                        </VBox>
+                        <VBox class="sapUiSmallMarginEnd">
+                            <Label text="Turnos" />
+                            <Input id="idTurnosInput" placeholder="Selecionar Turnos" showValueHelp="true" valueHelpOnly="true" valueHelpRequest=".onValueHelpTurnos" />
+                        </VBox>
+                        <VBox class="sapUiSmallMarginEnd">
+                            <Label text="Linha de Produção" />
+                            <Input id="idLinhaInput" placeholder="Selecionar Linha de Produção" showValueHelp="true" valueHelpOnly="true" valueHelpRequest=".onValueHelpLinha" />
+                        </VBox>
+                        <VBox class="sapUiSmallMarginEnd">
+                            <Label text="Tipo de Consumo" />
+                            <Input id="idTipoConsumoInput" placeholder="Selecionar Tipo de Consumo" showValueHelp="true" valueHelpOnly="true" valueHelpRequest=".onValueHelpTipoConsumo" />
+                        </VBox>
+                        <VBox class="sapUiSmallMarginEnd">
+                            <Label text="Filtro PUMA" />
+                            <Input id="idFiltroPumaInput" placeholder="Selecionar Filtro PUMA" showValueHelp="true" valueHelpOnly="true" valueHelpRequest=".onValueHelpFiltroPuma" />
+                        </VBox>
+                        <Button id="idFiltrarButton" text="Buscar" press="onFiltrarButtonPress" type="Emphasized" class="sapUiTinyMarginBegin" />
+                    </HBox>
+                    <!-- Linha 1 - Eucalipto -->
+                    <HBox
+                        id="idRowEucaliptoHBox"
+                        class="chartCell"
+                        wrap="NoWrap"
+                        alignItems="Start"
+                    >
+                        <VBox
+                            id="idEucaliptoBarVBox"
+                            class="chartCell chartCard"
+                            width="35%"
+                        >
+                            <Title
+                                id="idConsumoPorRangeEucaliptoBarTitle"
+                                text="Consumo por Range - Eucalipto"
+                                level="H4"
+                            />
+                            <viz:VizFrame
+                                id="idEucaliptoBarVizFrame"
+                                uiConfig="{
+                                    applicationSet: 'fiori'
+                                }"
+                                height="230px"
+                                width="100%"
+                                vizType="bar"
+
+                            vizProperties='{
+			"title": {
+				"visible": false
+			}
+		}'></viz:VizFrame>
+                            
+                        </VBox>
+                        <VBox
+                            id="idEucaliptoComboVBox"
+                            class="chartCell chartCard"
+                            width="45%"
+                        >
+                            <Title
+                                id="idConsumoPorRangeEucaliptoComboTitle"
+                                text="Consumo por Range - Eucalipto"
+                                level="H4"
+                            />
+                            <viz:VizFrame
+                                id="idEucaliptoComboVizFrame"
+                                uiConfig="{
+                                    applicationSet: 'fiori'
+                                }"
+                                height="230px"
+                                width="100%"
+                                vizType="combination"
+                            />
+                        </VBox>
+                        <VBox
+                            id="idKpiEucaliptoVBoxRow"
+                            width="18%"
+                            class="ChartRow sapUiSmallMarginBegin"
+                        >
+                            <Panel
+                                id="idKpiEucaliptoPanel"
+                                headerText="TPC Ponderado"
+                                height="270px"
+                            >
+                                <VBox
+                                    alignItems="Center"
+                                    justifyContent="Center"
+                                    width="100%"
+                                    height="100%"
+                                >
+                                    <FeedContent
+                                        
+                                        id="kpiEucaliptoNC"
+                                        value="{kpiEucalipto>/WeightedRangeAvg}"
+                                        valueColor="#None"
+                                    />
+                                    <Text
+                                        id="idKpiEucaliptoText"
+                                        text="Eucalipto"
+                                        textAlign="Center"
+                                    />
+                                </VBox>
+                            </Panel>
+                        </VBox>
+                    </HBox>
+                    <!-- Linha 2 - Pinus Taeda -->
+                    <HBox 
+                        id="idRowPinusTaedaHBox"
+                        class="chartCell"
+                    >
+                        <VBox
+                            id="idPinusTaedaBarVBox"
+                            class="chartCell chartCard"
+                            width="35%"
+                        >
+                            <Title
+                                id="idConsumoPorRangePinusTaedaBarTitle"
+                                text="Consumo por Range - Pinus Taeda"
+                                level="H4"
+                            />
+                            <viz:VizFrame
+                                id="idPinusTaedaBarVizFrame"
+                                uiConfig="{
+                                    applicationSet: 'fiori'
+                                }"
+                                height="230px"
+                                width="100%"
+                                vizType="bar"
+
+                                vizProperties='{
+			"title": {
+				"visible": false
+			}
+		}'
+                            />
+                        </VBox>
+                        <VBox
+                            id="idPinusTaedaComboVBox"
+                            class="chartCell chartCard "
+                            width="35%"
+                        >
+                            <Title
+                                id="idConsumoPorRangePTAComboTitle"
+                                text="Consumo por Range - PTA"
+                                level="H4"
+                                
+                            />
+                            <viz:VizFrame 
+                                id="idPinusTaedaComboVizFrame"
+                                uiConfig="{
+                                    applicationSet: 'fiori'
+                                }"
+                                height="230px"
+                                width="100%"
+                                vizType="combination"
+   
+                            />
+                        </VBox>
+                        <VBox
+                            id="idKpiPinusTaedaVBox"
+                            width="18%"
+                            class="sapUiSmallMarginBegin"
+                            alignContent="Center"
+                            height="50%"
+                        >
+                            <Panel
+                                id="idKpiPinusTaedaPanel"
+                                headerText="TPC Ponderado"
+                                height="270px"
+                            >
+                                <VBox
+                                    alignItems="Center"
+                                    justifyContent="Center"
+                                    width="100%"
+                                    height="100%"
+                                >
+                                    <FeedContent
+                                        id="kpiPinusTaedaNC"
+                                        value="{kpiPinusTaeda>/WeightedRangeAvg}"
+                                        valueColor="None"
+                                    />
+                                    <Text
+                                        id="idKpiPinusTaedaText"
+                                        text="Pinus Taeda"
+                                    />
+                                </VBox>
+                            </Panel>
+                        </VBox>
+                    </HBox>
+                    <!-- Linha 3 - Pinus Não Taeda -->
+                    <HBox
+                        id="idRowPinusNaoTaedaHBox"
+                        class="chartCell"
+                        wrap="NoWrap"
+                        alignItems="Start"
+                    >
+                        <VBox
+                            id="idPinusNaoTaedaBarVBox"
+                            class="chartCell chartCard"
+                            width="35%"
+                        >
+                            <Title
+                                id="idConsumoPorRangePinusNoTaedaBarTitle"
+                                text="Consumo por Range - Pinus Não Taeda"
+                                level="H4"
+                            />
+                            <viz:VizFrame
+                                id="idPinusNaoTaedaBarVizFrame"
+                                uiConfig="{
+                                    applicationSet: 'fiori'
+                                }"
+                                height="230px"
+                                width="100%"
+                                vizType="bar"
+                                vizProperties='{
+			"title": {
+				"visible": false
+			}
+		}'
+                            />
+                        </VBox>
+                        <VBox
+                            id="idPinusNaoTaedaComboVBox"
+                            class="chartCell chartCard"
+                            width="45%"
+                        >
+                            <Title
+                                id="idConsumoPorRangePNTComboTitle"
+                                text="Consumo por Range - PNT"
+                                textAlign="Center"
+                                level="H4"
+                            />
+                            <viz:VizFrame
+                                id="idPinusNaoTaedaComboVizFrame"
+                                uiConfig="{
+                                    applicationSet: 'fiori'
+                                }"
+                                height="230px"
+                                width="100%"
+                                vizType="combination"
+                            />
+                        </VBox>
+                        <VBox
+                            id="idKpiPinusNaoTaedaVBox"
+                            width="18%"
+                            class="sapUiSmallMarginBegin"
+                        >
+                            <Panel
+                                id="idKpiPinusNaoTaedaPanel"
+                                headerText="TPC Ponderado"
+                                height="270px"
+                            >
+                                <VBox
+                                    alignItems="Center"
+                                    justifyContent="Center"
+                                    width="100%"
+                                    height="100%"
+                                >
+                                    <FeedContent
+                                        id="kpiPinusNaoTaedaNC"
+                                        value="{kpiPinusNaoTaeda>/WeightedRangeAvg}"
+                                        valueColor="#None"
+                                    />
+                                    <Text
+                                        id="idKpiPinusNaoTaedaText"
+                                        text="Pinus Não Taeda"
+                                        textAlign="Center"
+                                    />
+                                </VBox>
+                            </Panel>
+                        </VBox>
+                    </HBox>
+                </VBox>
+            </HBox>
+        </content>
+    </Page>
+</mvc:View>

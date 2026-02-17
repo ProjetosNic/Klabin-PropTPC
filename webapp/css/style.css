@@ -1,0 +1,18 @@
+/* Enter your custom styles here */
+.chartRow {
+	flex-wrap: wrap;
+	margin-bottom: 1rem;
+}
+
+.chartCell {
+	flex: 1 1 50%;
+	min-width: 320px;
+	box-sizing: border-box;
+	padding: 0.5rem;
+}
+
+.chartCard {
+	background: #ffffff;
+	border: 1px solid #e5e5e5;
+	border-radius: 4px;
+}

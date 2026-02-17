@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "4.0"
+metadata:
+  name: zppindflorestal.consumotpc
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          url: https://vhklbs4dci.sap.klabin.net:44300
+          client: '100'
+        app:
+          name: ZCONS_PROP_TPC
+          description: deploy relatório 3
+          package: ZPP_DBM_PATIO
+          transport: S4DK960179
+        exclude:
+          - /test/
